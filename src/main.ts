@@ -26,7 +26,7 @@ const createWindow = () => {
     minWidth: 1080,
     minHeight: 720,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
+      preload: path.join(__dirname, 'preload.cjs'),
     },
   })
 

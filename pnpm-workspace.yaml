@@ -1,0 +1,11 @@
+nodeLinker: hoisted
+allowBuilds:
+  bufferutil: false
+  electron-winstaller: true
+  esbuild: true
+  utf-8-validate: false
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.25.12
+  'ajv@>=8 <8.18.0': 8.18.0
+  'yaml@>=2 <2.8.3': 2.8.3
+  'eslint-plugin-react-hooks>zod': 4.6.7
