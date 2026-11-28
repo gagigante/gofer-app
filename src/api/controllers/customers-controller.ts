@@ -209,17 +209,17 @@ export class CustomersController {
   private validateCustomerData(data: Omit<NewCustomer, 'id'>): boolean {
     const schema = z.object({
       name: z.string().min(1),
-      rg: z.union([z.string().nullable(), z.undefined()]),
-      cpf: z.union([z.string().nullable(), z.undefined()]),
-      cnpj: z.union([z.string().nullable(), z.undefined()]),
-      ie: z.union([z.string().nullable(), z.undefined()]),
-      email: z.union([z.string().email().nullable(), z.undefined()]),
-      phone: z.union([z.string().nullable(), z.undefined()]),
-      zipcode: z.union([z.string().nullable(), z.undefined()]),
-      city: z.union([z.string().nullable(), z.undefined()]),
-      street: z.union([z.string().nullable(), z.undefined()]),
-      neighborhood: z.union([z.string().nullable(), z.undefined()]),
-      complement: z.union([z.string().nullable(), z.undefined()]),
+      rg: z.string().nullable().optional(),
+      cpf: z.string().nullable().optional(),
+      cnpj: z.string().nullable().optional(),
+      ie: z.string().nullable().optional(),
+      email: z.email().nullable().optional(),
+      phone: z.string().nullable().optional(),
+      zipcode: z.string().nullable().optional(),
+      city: z.string().nullable().optional(),
+      street: z.string().nullable().optional(),
+      neighborhood: z.string().nullable().optional(),
+      complement: z.string().nullable().optional(),
     })
 
     return schema.safeParse(data).success
