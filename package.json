@@ -46,7 +46,7 @@
     "autoprefixer": "^10.7.0",
     "baseline-browser-mapping": "^2.11.40",
     "drizzle-kit": "^0.31.11",
-    "electron": "42.11.16",
+    "electron": "42.11.18",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^9.1.2",
     "eslint-plugin-node": "^11.1.0",
