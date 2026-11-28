@@ -2,9 +2,19 @@ name: CD
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Build target
+        type: choice
+        required: true
+        default: production
+        options:
+          - production
+          - aero-prod
 
 jobs:
   build:
+    if: ${{ inputs.target == 'production' }}
     strategy:
       matrix:
         os:
@@ -59,3 +69,54 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.DEPLOY_KEY }}
 
         run: npm run publish
+
+  aero-windows:
+    if: ${{ inputs.target == 'aero-prod' }}
+    runs-on: windows-latest
+    environment: aero-prod
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.7.0
+          run_install: false
+
+      - name: Read .nvmrc
+        run: echo "NVMRC=$(cat .nvmrc)" >> $GITHUB_OUTPUT
+        shell: bash
+        id: nvm
+
+      - name: Create Aero .env file
+        uses: SpicyPizza/create-envfile@v2.0.3
+        with:
+          envkey_ENV: production
+          envkey_PROD_TURSO_DATABASE_URL: ${{ secrets.PROD_TURSO_DATABASE_URL }}
+          envkey_PROD_TURSO_AUTH_TOKEN: ${{ secrets.PROD_TURSO_AUTH_TOKEN }}
+          envkey_PROD_DEFAULT_SUPER_ADMIN_USERNAME: ${{ secrets.PROD_DEFAULT_SUPER_ADMIN_USERNAME }}
+          envkey_PROD_DEFAULT_SUPER_ADMIN_PASSWORD: ${{ secrets.PROD_DEFAULT_SUPER_ADMIN_PASSWORD }}
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '${{ steps.nvm.outputs.NVMRC }}'
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify Aero build environment
+        run: node scripts/verify-aero-build-env.cjs
+
+      - name: Make Windows installer
+        run: pnpm make
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: aero-prod-windows-${{ github.run_number }}
+          path: out/make/squirrel.windows/**/*.exe
+          if-no-files-found: error
