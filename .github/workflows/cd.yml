@@ -118,5 +118,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: aero-prod-windows-${{ github.run_number }}
-          path: out/make/**
+          path: out/make/squirrel.windows/**/*.exe
           if-no-files-found: error
